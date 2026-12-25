@@ -1,0 +1,158 @@
+/* =====================================================================
+   Inside: "Lapis, limestone and lamplight". Looks only; loaded last on the student and institute pages.
+   Everything is inside @media screen, so printed reports and receipts stay exactly the same.
+   ===================================================================== */
+@media screen{
+:root:not([data-theme=dark]){
+  --bg:#F5F0E6; --ivory:#FFFDF9; --white:#FFFFFF; --ink:#171B3A; --ink-2:#50567A;
+  --gold-deep:#80590C; --gold-dark:#6B4A08; --gold-soft:#FAF1DC; --gold-line:#E7DAC0;
+  --edge:#E0D2B4; --face:linear-gradient(180deg,#FFFFFF,#FFFCF5); --head:#17245F;
+}
+:root[data-theme=dark]{--edge:#0B0B1E; --face:linear-gradient(180deg,#23234A,#1B1B3A); --head:#F6E3A3}
+:root{--lift:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px var(--gold-line),0 4px 0 var(--edge),0 24px 36px -26px rgba(24,28,74,.5)}
+:root[data-theme=dark]{--lift:inset 0 1px 0 rgba(255,255,255,.13),0 0 0 1px rgba(255,255,255,.07),0 4px 0 var(--edge),0 24px 36px -22px rgba(0,0,0,.8)}
+
+/* a clean, clear background */
+html{background:var(--bg)}
+body:not(.bf-page){background:var(--bg)!important}
+body:not(.bf-page)::before,body:not(.bf-page)::after,.page::before,.page::after,.sapp::before,.sapp::after{background-image:none!important}
+#app:not(.sapp){background:radial-gradient(70% 420px at 60% 0,#FFFDF8,rgba(255,253,248,0)) no-repeat}
+[data-theme=dark] #app:not(.sapp){background:radial-gradient(70% 420px at 60% 0,rgba(70,72,150,.28),transparent) no-repeat}
+
+/* headings you can read */
+#app .pagehead h1,#app .monthnav h1,#app .box h2,#app .box h3,#app .box .boxhead h3,#app .card>h3,#app section.card h3,#app .wah,.sheet h2,.sheet-head h2{background:none!important;-webkit-text-fill-color:var(--head)!important;color:var(--head)!important;animation:none!important;filter:none}
+#app .pagehead h1::before,#app .pagehead h1::after{display:none}
+
+/* cards: thick, bright slabs of stone with a real edge */
+#app .card,#app .box,#app .panel,#app .list,#app .stat4,#app .status,#app .rcard,#app .complete,#app .ratecta,#app .tablewrap,#app .pgmtile,#app .ikbig,#app .wacard,#app .slip,#app .empty{
+  background:var(--face)!important;border-color:transparent!important;box-shadow:var(--lift)!important}
+#app .card,#app .box,#app .panel,#app .status,#app .complete,#app .ratecta{border-radius:22px}
+#app .stat4{border-top:0!important;border-radius:18px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+#app .tablewrap{border-radius:18px}
+#app .grid thead th,#app .tablewrap thead th{background:linear-gradient(180deg,#223273,#182456);color:#F7E7B7;border-bottom:0}
+#app .grid tbody tr{transition:background .2s}#app .grid tbody tr:hover{background:var(--gold-soft)}
+
+#app .scontent .tablewrap table{width:100%;border-collapse:collapse}#app .scontent .tablewrap th,#app .scontent .tablewrap td{padding:7px 9px;text-align:left}#app .scontent .tablewrap tbody tr+tr td{border-top:1px solid var(--gold-line)}
+/* counts become enamel tiles */
+#app .count{border:0;border-radius:20px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -14px 26px rgba(0,0,0,.16),0 5px 0 rgba(0,0,0,.25),0 22px 30px -20px rgba(20,24,60,.6)}
+#app .count *{color:#fff!important}
+#app .count{background:linear-gradient(160deg,#3A55B8,#1A2A6E)}
+#app .count.paid{background:linear-gradient(160deg,#23A06F,#0C6243)}#app .count.unpaid{background:linear-gradient(160deg,#CF4B55,#8C1B2A)}
+#app .count[style*=gold]{background:linear-gradient(160deg,#C08722,#76500A)!important}
+#app .accbal-c,#app .mrow{background:var(--face)!important;box-shadow:var(--lift)!important;border-color:transparent!important}#app .accbal{margin-top:16px}#app .mrow{box-shadow:0 0 0 1px var(--gold-line)!important}
+
+/* buttons that press like real keys */
+#app .btn,.sheet .btn,.auth-card .btn{transition:transform .12s,box-shadow .12s,filter .2s,background .2s}
+#app .btn.gold,.sheet .btn.gold,.auth-card .btn.gold{background:linear-gradient(180deg,#F5DC8B,#DDB23C 55%,#CB9C28)!important;color:#271B03!important;border-color:transparent!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 0 #8D6612,0 14px 20px -12px rgba(110,78,10,.65)!important}
+#app .btn.gold:not(:disabled):active,.sheet .btn.gold:not(:disabled):active,.auth-card .btn.gold:not(:disabled):active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 #8D6612!important}
+#app .page .btn:not(.gold):not(.danger):not(:disabled):active,#app .scontent .btn:not(.gold):not(:disabled):active{transform:translateY(2px)}
+#app .chip{transition:transform .15s,background .2s}#app .chip:active{transform:scale(.96)}
+
+/* the 3D picture on each menu item */
+.tab[data-tab]::before,#app .bnav button::before{content:""!important;flex:none;width:30px;height:30px;background:center/contain no-repeat;transition:transform .35s cubic-bezier(.16,1,.3,1);position:static!important;opacity:1!important;transform:none;color:transparent}
+.tab[data-tab=fees]::before{background-image:url(../assets/ico/fees.png)}.tab[data-tab=accounts]::before{background-image:url(../assets/ico/accounts.png)}.tab[data-tab=hr]::before{background-image:url(../assets/ico/hr.png)}
+.tab[data-tab=roles]::before{background-image:url(../assets/ico/roles.png)}.tab[data-tab=goals]::before{background-image:url(../assets/ico/goals.png)}.tab[data-tab=schedule]::before{background-image:url(../assets/ico/schedule.png)}
+.tab[data-tab=attendance]::before{background-image:url(../assets/ico/attendance.png)}.tab[data-tab=progress]::before{background-image:url(../assets/ico/progress.png)}.tab[data-tab=ikhtibar]::before{background-image:url(../assets/ico/ikhtibar.png)}
+.tab[data-tab=reports]::before{background-image:url(../assets/ico/reports.png)}.tab[data-tab=students]::before{background-image:url(../assets/ico/students.png)}.tab[data-tab=notices]::before{background-image:url(../assets/ico/notices.png)}
+.tab[data-tab=profile]::before{background-image:url(../assets/ico/profile.png)}.tab[data-tab=myfeedback]::before{background-image:url(../assets/ico/myfeedback.png)}.tab[data-tab=settings]::before{background-image:url(../assets/ico/settings.png)}
+.tab[data-tab]:not([hidden]){display:inline-flex;align-items:center;gap:7px}
+.topbar .tab::before{filter:brightness(1.35)}
+#app .bnav #navHome::before{background-image:url(../assets/ico/home.png)}#app .bnav #navRec::before{background-image:url(../assets/ico/receipts.png)}#app .bnav #navTea::before{background-image:url(../assets/ico/teachers.png)}#app .bnav #navNot::before{background-image:url(../assets/ico/notices.png)}
+#app .bnav button::before{width:36px;height:36px;margin:-4px auto 0;display:block}#app .bnav button>svg{display:none}
+#app .bnav button[aria-current=page]::before{transform:translateY(-5px) scale(1.16)}
+#app .bnav-in{border-radius:24px 24px 0 0;box-shadow:0 -1px 0 var(--gold-line),0 -16px 30px -18px rgba(24,28,74,.4)}#app .bnav-in::before{display:none}
+#app .bnav button[aria-current=page]{background:var(--gold-soft);box-shadow:none}
+
+/* sign in: you have just come through the gate */
+.auth-art.fx-night{background:#0A1030 url(../assets/gate/still.jpg?v=49) 50% 32%/cover no-repeat!important}
+.auth-art.fx-night::before{display:none!important}
+.auth-art.fx-night::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,38,.12),rgba(8,12,38,.18) 55%,rgba(8,12,38,.8))!important}
+.auth-art.fx-night .fx-archbox{display:none}.auth-art.fx-night .fz-archwrap{animation:none;transform:none}
+.auth-art.fx-night .fz-archwrap img{margin:0;width:100px;padding:0;background:none;box-shadow:none;border-radius:0;animation:none;filter:drop-shadow(0 8px 20px rgba(0,0,0,.6))}
+.auth-main{background:var(--bg)!important}.auth-main::before,.auth-main::after{display:none!important}
+.auth-card{background:var(--face)!important;box-shadow:var(--lift)!important;border-radius:26px!important}.auth-card::after,.auth-card::before{display:none!important}
+.auth-card h2{background:none!important;-webkit-text-fill-color:var(--head)!important;color:var(--head)!important;animation:none!important}
+
+/* the lamp */
+.mk{position:fixed;left:0;top:0;z-index:2147480000;pointer-events:none;transform-origin:50% 0;will-change:transform}.mk canvas{display:block}
+.mk-side:not(.mk-play) .mk,.mk-pc:not(.mk-play) .mk{z-index:12}
+.mk-dark{position:fixed;inset:0;z-index:2147479000;pointer-events:none;overflow:hidden;opacity:0}
+.mk-dark i{position:absolute;left:50%;top:50%;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;background:radial-gradient(circle,rgba(4,7,26,0) 0,rgba(4,7,26,.35) 9%,rgba(4,7,26,.9) 17%,#04071A 24%);will-change:transform}
+.shead .fx-myarch{transition:opacity .4s}
+}
+
+/* ------------------------------------------------ movement */
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes slabIn{from{opacity:0;transform:perspective(900px) translateY(34px) rotateX(-9deg) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes popIn{0%{opacity:0;transform:scale(.6) rotate(-10deg)}70%{transform:scale(1.12) rotate(3deg)}to{opacity:1;transform:none}}
+  @keyframes floaty{50%{transform:translateY(-3px) rotate(-3deg)}}
+  .fx-enter>*{animation:slabIn .5s cubic-bezier(.16,1,.3,1) both}
+  .fx-enter>:nth-child(2){animation-delay:.05s}.fx-enter>:nth-child(3){animation-delay:.1s}.fx-enter>:nth-child(4){animation-delay:.15s}.fx-enter>:nth-child(n+5){animation-delay:.2s}
+  .auth-card{animation:slabIn .6s cubic-bezier(.16,1,.3,1) both!important}
+  .tab[data-tab][aria-selected=true]::before{animation:popIn .45s cubic-bezier(.16,1,.3,1),floaty 3.6s ease-in-out .6s 4}
+  /* cards rise as you scroll to them, where the browser can do it by itself */
+  @supports (animation-timeline:view()){
+    #app .scontent>section{animation:slabIn linear both;animation-timeline:view();animation-range:entry 0% entry 42%}
+    .ikstage{animation-duration:auto}
+  }
+  @media (hover:hover) and (pointer:fine){
+    #app .tab:hover::before,#app .bnav button:hover::before{transform:translateY(-3px) rotate(-7deg) scale(1.12)}
+    #app .stat4:hover{transform:perspective(700px) translateY(-4px) rotateX(5deg)}
+    #app .count{transition:transform .35s cubic-bezier(.16,1,.3,1)}#app .count:hover{transform:perspective(700px) translateY(-5px) rotateX(8deg) rotateY(-4deg)}
+    #app .btn.gold:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px)}
+  }
+}
+
+/* ------------------------------------------------ institute on a computer: a side menu, so nothing is cut off */
+@media screen and (min-width:1100px){
+  #app:not(.sapp):not([hidden]){display:grid;grid-template-columns:232px minmax(0,1fr);align-items:start;min-height:100vh}
+  #app:not(.sapp) .topbar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:linear-gradient(170deg,#1B2A66 0,#101945 46%,#090F2C)!important;box-shadow:inset -1px 0 0 rgba(244,222,156,.28),14px 0 34px -20px rgba(10,14,44,.7);border:0;z-index:20}
+  #app:not(.sapp) .topbar::before,#app:not(.sapp) .topbar::after{display:none}
+  #app:not(.sapp) .topbar-in{display:flex;flex-wrap:wrap;gap:10px 5px;padding:16px 11px 10px;max-width:none;width:auto;margin:0;height:auto;min-height:0}
+  #app:not(.sapp) .brand{flex:1 1 100%;gap:11px}#app:not(.sapp) .brand b{font-size:16.5px;line-height:1.22;white-space:normal;display:block}#app:not(.sapp) .topbar-in .spacer{display:none}
+  #app:not(.sapp) .who{margin-right:auto}#app:not(.sapp) .topbar-in .btn,#app:not(.sapp) .topbar-in .who{padding-left:10px;padding-right:10px;white-space:nowrap}
+  #app:not(.sapp) .grid th,#app:not(.sapp) .grid td{padding-left:8px;padding-right:8px}
+  #app:not(.sapp) .topbar .tabs{flex:1;display:flex;flex-direction:column;gap:2px;max-width:none;width:auto;margin:0;padding:4px 10px 16px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(244,222,156,.35) transparent}
+  #app:not(.sapp) .topbar .tab{flex:none;width:100%;min-height:clamp(33px,5.1vh,46px);padding:0 12px 0 10px;gap:11px;border-radius:13px;font-size:15px;text-align:left;justify-content:flex-start;color:#D5D9EE}
+  #app:not(.sapp) .topbar .tab .tabbadge{margin-left:auto}
+  #app:not(.sapp) .topbar .tab::after{display:none}
+  #app:not(.sapp) .topbar .tab:hover{background:rgba(255,255,255,.07);color:#fff}
+  #app:not(.sapp) .topbar .tab[aria-selected=true]{background:linear-gradient(100deg,#F5DD92,#D5A636);color:#1E1604!important;text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 0 #80590C,0 12px 18px -10px rgba(0,0,0,.7)}
+  #app:not(.sapp) .topbar .tab[aria-selected=true]::before{filter:none}
+  #app:not(.sapp) .subtabs:not([hidden]){position:fixed;left:232px;right:auto;width:calc(100vw - 232px);box-sizing:border-box;top:0;z-index:18;background:rgba(245,240,230,.94)!important;border:0;box-shadow:0 1px 0 var(--gold-line);padding:9px 30px;display:flex;justify-content:flex-start;margin:0;max-width:none;overflow-x:auto}
+  #app:not(.sapp) .subtabs-in{margin:0;padding:0;max-width:none}
+  #app:not(.sapp) .topbar{backdrop-filter:none;-webkit-backdrop-filter:none}
+  [data-theme=dark] #app:not(.sapp) .subtabs:not([hidden]){background:rgba(18,17,42,.94)!important}
+  #app:not(.sapp) .subtabs::before,#app:not(.sapp) .subtabs::after{display:none!important}
+  #app:not(.sapp):has(.subtabs:not([hidden])) .page{padding-top:78px}
+  #app:not(.sapp) .page{width:100%;max-width:1180px;margin:0;padding:26px 30px 60px;box-sizing:border-box}
+  #app:not(.sapp) .toast-top{left:232px}
+}
+@media screen and (min-width:1500px){#app:not(.sapp) .page{padding-left:46px}}
+
+/* ------------------------------------------------ student on a computer: the full screen, with the lamp beside it */
+@media screen and (min-width:1000px){
+  body:has(>#app.sapp:not([hidden])){background:radial-gradient(900px 760px at calc(100% - 165px) 330px,#24336F 0,#121B48 44%,#080D28 100%) fixed!important}
+  #app.sapp:not([hidden]){width:min(1120px,calc(100% - 64px));max-width:none;margin:0 auto;background:none;box-shadow:none;border:0;min-height:100vh}
+  .mk-side #app.sapp:not([hidden]){width:min(1080px,calc(100% - 374px));margin:0 0 0 max(34px,calc((100% - 340px - 1080px)/2))}
+  .mk-off #app.sapp:not([hidden]){width:min(1120px,calc(100% - 64px));margin:0 auto}
+  #app.sapp .shead{border-radius:0 0 30px 30px;padding-left:32px;padding-right:32px}
+  #app.sapp :is(.shead,header.pagetitle){background:none!important;box-shadow:none}#app.sapp :is(.shead,header.pagetitle)::before,#app.sapp :is(.shead,header.pagetitle)::after,#app.sapp header .fz-edge{display:none!important}#app.sapp header.pagetitle{padding-left:32px;padding-right:32px}
+  #app.sapp .scontent>button:not(.btn),#app.sapp .scontent>.rcard{width:100%;box-sizing:border-box}
+  #app.sapp .scontent:not(:has(>section:nth-of-type(4)))>*{margin-bottom:14px!important}
+  #app.sapp .scontent{display:block;column-count:2;column-gap:22px;max-width:none;margin:0;padding:6px 6px 130px}
+  #app.sapp .scontent>*{break-inside:avoid;margin:0 0 22px!important;width:auto}
+  #app.sapp .scontent>.noticebar,#app.sapp .scontent>.pagehead,#app.sapp .scontent>.toolbar,#app.sapp .scontent>.chips{column-span:all}
+  #app.sapp .scontent:not(:has(>section:nth-of-type(4))){column-count:1;max-width:760px}
+  #app.sapp .shead .fx-myarch{right:150px;bottom:62px;width:112px}#app.sapp .shead .fx-myarch-l{right:136px;bottom:38px}
+  #app.sapp .shead h1{background:none;-webkit-text-fill-color:#F9E6A6;color:#F9E6A6}
+  #app.sapp .bnav{left:0;right:0;bottom:18px;pointer-events:none}.mk-side #app.sapp .bnav{right:330px}
+  #app.sapp .bnav-in{pointer-events:auto;width:min(560px,90%);max-width:none;margin:0 auto;border-radius:26px;box-shadow:inset 0 1px 0 #fff,0 0 0 1px var(--gold-line),0 5px 0 var(--edge),0 30px 44px -18px rgba(0,0,0,.75)}
+}
+@media screen and (min-width:1000px) and (max-width:1179px){.mk-side #app.sapp:not([hidden]){width:min(1120px,calc(100% - 64px));margin:0 auto}.mk-side #app.sapp .bnav{right:0}}
+@media screen and (max-width:600px){
+  #app:not(.sapp) .topbar-in .spacer{display:none}
+  #app:not(.sapp) .topbar-in .brand{flex:1 1 0;min-width:0;overflow:hidden}
+  #app:not(.sapp) .topbar-in .brand b{font-size:13.5px;line-height:1.2;white-space:normal;display:block;overflow:visible}
+  #app:not(.sapp) .topbar-in .who,#app:not(.sapp) .topbar-in .iconbtn,#app:not(.sapp) .topbar-in .btn{flex:none}
+}
